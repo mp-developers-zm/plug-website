@@ -3464,7 +3464,7 @@ let curAdm=null, admBusy=false;
 /* ================= DATA LAYER: live store database (admin edits are shared) with a device-only demo mode ================= */
 const ADM={live:false,db:null,u:null,admin:false,owner:false,uid:null,name:'',seeded:false,demo:false,ready:false,
   codes:[{code:'WELCOME10',type:'pct',value:10,min:500,scope:'all',first:true,active:true,expires:''},{code:'TECH25',type:'pct',value:25,min:0,scope:'games',first:false,active:true,expires:''}],
-  settings:{wa:'260574541778',instagram:'https://www.instagram.com/plug_electronics_zm',facebook:'https://www.facebook.com/share/1CXKEpqzwe/',pointsPer:100,pointValue:0,announceOn:false,announce:'',freeTowns:'Lusaka & Ndola',cutoff:14,storeName:'Plug Electronics & More',bfOn:true,bfDate:'2026-11-27'},
+  settings:{wa:'260574541778',instagram:'https://www.instagram.com/plug_electronics_zm',facebook:'https://www.facebook.com/share/1CXKEpqzwe/',pointsPer:100,pointValue:0,announceOn:false,announce:'',freeTowns:'Lusaka & Ndola',cutoff:14,storeName:'Plug Electronics & More',bfOn:true,bfDate:'2026-11-27',xmOn:true,xmPop:true,xmOffer:'',xmCode:'',xmStart:'2026-12-01',xmEnd:'2027-01-02'},
   campaigns:[],orders:[],subs:[],statuses:{},raw:{products:null,codes:null}};
 const cleanP=p=>({n:p.n,sp:p.sp,p:+p.p||0,was:+p.was||0,img:p.img||'',c:p.c,b:p.b==='Sale'&&!(+p.was>+p.p)?'':(p.b||''),stock:p.stock||'in',featured:!!p.featured,order:+p.order||0,colors:Array.isArray(p.colors)?p.colors.slice(0,30).map(c=>({n:String(c.n||'').slice(0,30),h:String(c.h||'')})).filter(c=>c.n):[],qty:p.qty===''||p.qty==null||isNaN(+p.qty)?null:Math.max(0,parseInt(p.qty,10)||0),low:+p.low||0,vs:p.vs&&typeof p.vs==='object'?Object.fromEntries(Object.entries(p.vs).filter(([k,v])=>/^(year|km|engine|trans|fuel|drive|body|colour|cond|seats|loc|hl)$/.test(k)&&typeof v==='string'&&v.trim()).map(([k,v])=>[k,v.slice(0,k==='hl'?600:80)])):{},gal:Array.isArray(p.gal)?p.gal.filter(x=>typeof x==='string'&&x).slice(0,12):[]});
 function localState(){return store.get('admin',null)}
@@ -3478,7 +3478,7 @@ function applySettings(){const st=ADM.settings;WA=String(st.wa||'260574541778').
   $$('a[href^="https://wa.me/"]').forEach(a=>{a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+WA)});
   $$('[data-social=ig]').forEach(a=>{if(st.instagram)a.href=st.instagram});$$('[data-social=fb]').forEach(a=>{if(st.facebook)a.href=st.facebook});
   products.forEach(p=>{p.wa=waLink(p.n,p.sp,p.p>0?p.pt:'')});
-  if(window.plugBFsync)setTimeout(window.plugBFsync,0);const an=$('#announce');if(st.announceOn&&st.announce){an.textContent=st.announce;an.hidden=false;document.body.classList.add('has-ann')}else{an.hidden=true;document.body.classList.remove('has-ann')}}
+  if(window.plugBFsync)setTimeout(window.plugBFsync,0);if(window.plugXmSync)setTimeout(window.plugXmSync,0);const an=$('#announce');if(st.announceOn&&st.announce){an.textContent=st.announce;an.hidden=false;document.body.classList.add('has-ann')}else{an.hidden=true;document.body.classList.remove('has-ann')}}
 function syncMyOrders(){if(ADM.db&&!ADM.demo){(ADM.uid?Promise.resolve(ADM.uid):(window.PLUG_ENSURE_UID?PLUG_ENSURE_UID():Promise.resolve(null))).then(uid=>{if(uid){ADM.uid=uid;return ADM.db.doc('orders/'+uid).set({list:orders.slice(0,40),at:Date.now()})}}).catch(()=>{})}}
 function addSubscriber(email,topics){if(!email)return;const subs=store.get('subs',[]);if(!subs.find(x=>x.email===email)){subs.unshift({email,topics,at:Date.now()});store.set('subs',subs)}
   if(ADM.db&&!ADM.demo){(ADM.uid?Promise.resolve(ADM.uid):(window.PLUG_ENSURE_UID?PLUG_ENSURE_UID():Promise.resolve(null))).then(uid=>{if(uid){ADM.uid=uid;return ADM.db.doc('subscribers/'+uid).set({email,topics,at:Date.now()})}}).catch(()=>{})}}
@@ -3686,6 +3686,15 @@ function admPromos(){const st=ADM.settings,sale=products.filter(p=>p.was>p.p);
     <label>Black Friday date<input type="date" id="bfD" value="${esc(st.bfDate||'2026-11-27')}"></label>
     <label class="chk"><input type="checkbox" id="bfOn" ${st.bfOn!==false?'checked':''}> Show the pop-up</label>
     <div class="row-b"><button class="btn btn-dark" id="bfSave">Save pop-up</button><a class="btn btn-glass" href="index.html?bf=1" target="_blank" rel="noopener">Preview</a></div></div>
+   <div class="panel glass co-f"><h3>Christmas 🎄</h3><p class="mut">Silver snow, a Santa hat on the logo, a Christmas gift guide on the homepage and a pop-up with a countdown to Christmas Day.</p>
+    <label class="chk"><input type="checkbox" id="xmOn" ${st.xmOn!==false?'checked':''}> Christmas look and gift guide</label>
+    <label class="chk"><input type="checkbox" id="xmPop" ${st.xmPop!==false?'checked':''}> Show the Christmas pop-up (once per visit)</label>
+    <label>Pop-up message<textarea id="xmOffer" maxlength="160" rows="3" placeholder="Find the perfect gift: phones, consoles, headphones and more. Genuine products, delivered the same day in Lusaka.">${esc(st.xmOffer||'')}</textarea></label>
+    <label>Christmas code on the pop-up<select id="xmCode"><option value="">No code</option>${ADM.codes.filter(c=>c.active!==false).map(c=>`<option value="${esc(c.code)}" ${String(st.xmCode||'').toUpperCase()===String(c.code).toUpperCase()?'selected':''}>${esc(c.code)} · ${esc(codeDesc(c))}</option>`).join('')}</select></label>
+    <p class="mut" style="margin:-4px 0 0;font-size:12.5px">Make the code first in the Codes tab, then pick it here.</p>
+    <div class="row-b"><label>Starts<input type="date" id="xmStart" value="${esc(st.xmStart||'2026-12-01')}"></label><label>Ends<input type="date" id="xmEnd" value="${esc(st.xmEnd||'2027-01-02')}"></label></div>
+    <div class="err" id="xmErr"></div>
+    <div class="row-b"><button class="btn btn-dark" id="xmSave">Save Christmas</button><a class="btn btn-glass" href="index.html?xmas=1" target="_blank" rel="noopener">Preview</a></div></div>
    <div class="panel glass co-f"><h3>Quick sale</h3><p class="mut">Pick a product and its sale price. The old price shows crossed out.</p>
     <label>Product<select id="sP">${products.filter(p=>!(p.was>p.p)).map(p=>`<option value="${p.id}">${esc(p.n)} · ${p.pt}</option>`).join('')}</select></label>
     <label>Sale price (K)<input id="sV" inputmode="decimal" placeholder="e.g. 25999"></label><div class="err" id="sErr"></div><button class="btn btn-dark" id="sGo">Start sale</button>
@@ -3696,6 +3705,8 @@ admPromos.bind=()=>{
   $('#anT').oninput=e=>{$('.an-prev').textContent=e.target.value||'Your message will look like this'};
   $('#anSave').onclick=async()=>{ADM.settings.announce=$('#anT').value.trim();ADM.settings.announceOn=$('#anOn').checked;await saveSettings();renderAdm('promos')};
   $('#bfSave').onclick=async()=>{const d=$('#bfD').value;if(d)ADM.settings.bfDate=d;ADM.settings.bfOn=$('#bfOn').checked;await saveSettings();renderAdm('promos')};
+  $('#xmSave').onclick=async()=>{const a=$('#xmStart').value,b=$('#xmEnd').value;if(a&&b&&b<a){$('#xmErr').textContent='The end date must be after the start date.';return}
+    Object.assign(ADM.settings,{xmOn:$('#xmOn').checked,xmPop:$('#xmPop').checked,xmOffer:$('#xmOffer').value.trim().slice(0,160),xmCode:$('#xmCode').value,xmStart:a||'2026-12-01',xmEnd:b||'2027-01-02'});await saveSettings();renderAdm('promos')};
   $('#sGo').onclick=async()=>{const p={...byId[$('#sP').value]},v=+String($('#sV').value).replace(/[^\d.]/g,'');if(!p.id)return;if(!v||v>=p.p){$('#sErr').textContent=`Sale price must be less than ${p.pt}.`;return}
     p.was=p.p;p.p=v;await saveProduct(p);say(`✓ ${p.n} is on sale`);renderAdm('promos')};
   $$('[data-endsale]').forEach(b=>b.onclick=async()=>{const p={...byId[b.dataset.endsale]};p.p=p.was;p.was=0;if(p.b==='Sale')p.b='';await saveProduct(p);say('Sale ended');renderAdm('promos')});

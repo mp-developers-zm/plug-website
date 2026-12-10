@@ -2269,6 +2269,191 @@ html.lite .vx3-turn i{animation:none}
 @media (prefers-reduced-motion:reduce){.vx3-turn i,.vx3-chrome{animation:none}.vx3-card,.vx3-tag{transition:opacity .4s}}
 .vx3-tag.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.86)}
 
+
+/* ==== CHRISTMAS AT PLUG (M&P, Dec 2026): theme + promo. Turned on/off in Admin → Promotions → Christmas ==== */
+:root{--xm-red:#b3122e;--xm-red2:#e0284a}
+/* site-wide silver snow (canvas, never blocks taps) */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:44;pointer-events:none;display:none}
+html.xmas .xm-snow{display:block}
+html.admin-only .xm-snow,html.admin-only .xm,html.admin-only .xm-chip,html.admin-only .xm-hat{display:none!important}
+
+/* Santa hat on the Plug logo */
+header a[href="#home"]{position:relative;display:inline-block}
+.xm-hat{position:absolute;left:-13px;top:-15px;width:34px;height:auto;transform:rotate(-24deg);pointer-events:none;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22));transform-origin:70% 90%}
+html.xmas .xm-hat{display:block;animation:xmHatIn .9s cubic-bezier(.2,1.5,.4,1) both .4s}
+@keyframes xmHatIn{from{opacity:0;transform:translateY(-14px) rotate(-50deg)}to{opacity:1;transform:rotate(-24deg)}}
+@media (max-width:820px){.xm-hat{width:28px;left:-11px;top:-13px}}
+body.au-dark .xm-hat{filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+
+/* hero chip */
+.xm-chip{position:absolute;top:-4%;left:-14%;z-index:8;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,#26282d,#0a0b0d);color:#fff;font:inherit;text-align:left;
+  box-shadow:0 20px 36px -16px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);
+  animation:bfChipIn .8s cubic-bezier(.2,1.3,.4,1) both .6s,bob 6s ease-in-out 1.4s infinite reverse}
+.xm-chip[hidden]{display:none}
+.xm-chip::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));transform:skewX(-18deg);animation:btnShine 3.8s ease-in-out infinite 1.6s;pointer-events:none}
+.xm-orn{width:22px;height:26px;flex:none}
+.xm-cw{display:flex;flex-direction:column;gap:3px}
+.xm-cw b{font-family:var(--head);font-size:13px;letter-spacing:.14em;background:linear-gradient(100deg,#fff,#9aa0a8 40%,#fff 55%,#b8bec6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bfChrome 5s ease-in-out infinite}
+.xm-cw small{font-size:12px;color:#aeb3ba;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xm-arr{margin-left:4px;width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#0d0e10;background:linear-gradient(180deg,#fff,#d9dde3);transition:transform .3s}
+.xm-chip:hover .xm-arr{transform:translateX(3px)}
+@media (max-width:820px){.xm-chip{top:0;left:0;padding:9px 12px}.xm-cw b{font-size:12px}}
+html.lite .xm-chip{animation:bfChipIn .8s cubic-bezier(.2,1.3,.4,1) both .6s}
+
+/* ---- pop-up ---- */
+.xm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
+.xm[hidden]{display:none}
+.xm-bg{position:absolute;inset:0;background:rgba(8,10,14,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.xm.open .xm-bg{opacity:1}
+.xm-card{position:relative;width:min(840px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:30px;overflow:hidden;color:#fff;
+  background:radial-gradient(70% 90% at 25% 35%,#2a1418 0%,#141012 45%,#07080a 100%);
+  box-shadow:0 50px 90px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06);
+  opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.xm.open .xm-card{opacity:1;transform:none}
+.xm-card::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 56%);background-size:300% 100%;animation:bfSheen 7s ease-in-out infinite;pointer-events:none;z-index:1}
+.xm-x{position:absolute;right:14px;top:14px;z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.xm-x:hover{background:rgba(255,255,255,.16)}
+.xm-card:focus{outline:none}
+.xm-x:focus-visible,.xm-go:focus-visible,.xm-copy:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* left: 3D gift */
+.xm-vis{position:relative;min-height:440px;overflow:hidden;perspective:900px}
+.xm-glow{position:absolute;left:50%;top:58%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:radial-gradient(circle,rgba(224,40,74,.28),rgba(224,40,74,0) 65%);animation:xmGlow 4s ease-in-out infinite}
+@keyframes xmGlow{50%{transform:scale(1.12);opacity:.75}}
+.xm-floor{position:absolute;left:50%;top:79%;width:260px;height:46px;margin-left:-130px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0));}
+.xm-gift{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-30deg);animation:xmSpin 14s linear infinite}
+@keyframes xmSpin{to{transform:rotateX(-16deg) rotateY(330deg)}}
+.xm-box,.xm-lid{position:absolute;transform-style:preserve-3d}
+.xm-f{position:absolute;backface-visibility:visible;
+  background:linear-gradient(90deg,rgba(0,0,0,0) 42%,var(--xm-red) 42%,var(--xm-red2) 50%,var(--xm-red) 58%,rgba(0,0,0,0) 58%),
+             linear-gradient(150deg,#f7f8fa 0%,#c3c8cf 38%,#eef0f3 55%,#8d939b 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -20px 30px rgba(0,0,0,.18)}
+/* box 130 x 110 x 130 */
+.xm-box .xm-f{width:130px;height:110px;left:-65px;top:-55px}
+.xm-box .fr{transform:translateZ(65px)}
+.xm-box .bk{transform:rotateY(180deg) translateZ(65px)}
+.xm-box .rt{transform:rotateY(90deg) translateZ(65px)}
+.xm-box .lf{transform:rotateY(-90deg) translateZ(65px)}
+.xm-box .bt{width:130px;height:130px;top:-65px;transform:rotateX(-90deg) translateZ(55px);background:#5c6168}
+/* lid 140 x 30 x 140, sits on top (y = -55) */
+.xm-lid{transform:translateY(-70px);animation:xmLid 4.8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes xmLid{0%,55%,100%{transform:translateY(-70px) rotateZ(0)}68%,82%{transform:translateY(-118px) rotateZ(-7deg)}}
+.xm-lid .xm-f{width:142px;height:30px;left:-71px;top:-15px}
+.xm-lid .fr{transform:translateZ(71px)}.xm-lid .bk{transform:rotateY(180deg) translateZ(71px)}
+.xm-lid .rt{transform:rotateY(90deg) translateZ(71px)}.xm-lid .lf{transform:rotateY(-90deg) translateZ(71px)}
+.xm-lid .tp{width:142px;height:142px;top:-71px;transform:rotateX(90deg) translateZ(15px);
+  background:linear-gradient(90deg,rgba(0,0,0,0) 42%,var(--xm-red) 42%,var(--xm-red2) 50%,var(--xm-red) 58%,rgba(0,0,0,0) 58%),
+             linear-gradient(0deg,rgba(0,0,0,0) 42%,var(--xm-red) 42%,var(--xm-red2) 50%,var(--xm-red) 58%,rgba(0,0,0,0) 58%),
+             linear-gradient(135deg,#ffffff,#c7ccd3 45%,#f2f4f6 60%,#9aa0a8)}
+.xm-bow{position:absolute;left:-40px;top:-44px;width:80px;height:40px;transform:translateY(-14px)}
+.xm-bow.b2{transform:translateY(-14px) rotateY(90deg)}
+/* light that escapes when the lid lifts */
+.xm-beam{position:absolute;left:50%;top:60%;width:150px;height:200px;margin:-250px 0 0 -75px;background:linear-gradient(0deg,rgba(255,240,230,.55),rgba(255,255,255,0));filter:blur(8px);opacity:0;animation:xmBeam 4.8s cubic-bezier(.5,0,.3,1) infinite;clip-path:polygon(25% 100%,75% 100%,100% 0,0 0)}
+@keyframes xmBeam{0%,56%,100%{opacity:0}68%,82%{opacity:1}}
+/* product peeking from the box */
+.xm-pop{position:absolute;left:50%;top:60%;width:96px;margin:-120px 0 0 -48px;opacity:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));animation:xmPop 4.8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes xmPop{0%,58%,100%{opacity:0;transform:translateY(40px) scale(.7)}70%,80%{opacity:1;transform:translateY(-36px) scale(1)}}
+/* hanging baubles */
+.xm-bb{position:absolute;top:-2px;width:2px;transform-origin:50% 0;animation:xmSwing 4.2s ease-in-out infinite;z-index:2}
+.xm-bb::before{content:"";position:absolute;left:0;top:0;width:1px;height:var(--l);background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.5))}
+.xm-bb i{position:absolute;left:50%;top:var(--l);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#fff 0%,#e7e9ed 12%,#9aa0a8 45%,#3a3e44 80%,#1b1d21 100%);box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.xm-bb.red i{background:radial-gradient(circle at 32% 30%,#ffd0d8 0%,#ff5a76 14%,#b3122e 50%,#4a0412 90%)}
+.xm-bb i::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:7px;margin-left:-4.5px;border-radius:2px;background:linear-gradient(90deg,#8d939b,#eef0f3,#8d939b)}
+.xm-bb.a{left:16%;--l:70px;--s:34px;animation-delay:-.6s}
+.xm-bb.b{left:74%;--l:44px;--s:26px;animation-delay:-2.1s;animation-duration:3.6s}
+.xm-bb.c{left:88%;--l:96px;--s:20px;animation-delay:-1.2s;animation-duration:5s}
+@keyframes xmSwing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+/* snow inside the card */
+.xm-fl{position:absolute;inset:0;pointer-events:none;z-index:2}
+.xm-fl i{position:absolute;top:-10px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.75;animation:xmFall var(--d) linear infinite;animation-delay:var(--t)}
+@keyframes xmFall{to{transform:translate(var(--w),480px)}}
+
+/* right: text */
+.xm-txt{position:relative;z-index:3;padding:40px 38px 30px 12px}
+.xm-eye{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#d7cfd1}
+.xm-eye i{width:7px;height:7px;border-radius:50%;background:var(--xm-red2);animation:xmPing 1.8s ease-out infinite}
+@keyframes xmPing{0%{box-shadow:0 0 0 0 rgba(224,40,74,.6)}80%,100%{box-shadow:0 0 0 9px rgba(224,40,74,0)}}
+.xm-txt h2{font-family:var(--head);font-size:62px;line-height:.92;letter-spacing:-.05em;font-weight:800;margin:12px 0 12px}
+.xm-chrome{background:linear-gradient(100deg,#fff 0%,#9aa0a8 35%,#fff 50%,#b4bac2 70%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bfChrome 5s ease-in-out infinite}
+.xm-sub{color:#c3bdbf;font-size:14.5px;line-height:1.55;margin:0 0 16px;max-width:38ch}
+.xm-cdl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9aa0a8;margin:0 0 8px}
+.xm-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px}
+.xm-cd[hidden]{display:none}
+.xm-cd div{padding:10px 4px 8px;border-radius:14px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.xm-cd b{display:block;font:700 26px/1 var(--head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.xm-cd span{display:block;margin-top:5px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9aa0a8}
+.xm-code{display:flex;align-items:center;gap:12px;max-width:380px;margin:16px 0 0;padding:10px 10px 10px 16px;border-radius:16px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.05)}
+.xm-code[hidden]{display:none}
+.xm-code div{flex:1;min-width:0}
+.xm-code b{display:block;font:800 19px/1.1 var(--head);letter-spacing:.06em}
+.xm-code span{display:block;font-size:12px;color:#aeb3ba;margin-top:3px}
+.xm-copy{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer;flex:none}
+.xm-copy:hover{background:rgba(255,255,255,.18)}
+.xm-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.xm-go{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1px solid #fff;font:inherit;font-weight:700;font-size:14.5px;color:#0d0e10;cursor:pointer;background:linear-gradient(180deg,#fff,#dfe2e6);position:relative;overflow:hidden;text-decoration:none}
+.xm-go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));transform:skewX(-18deg);animation:btnShine 4s ease-in-out infinite 1s}
+.xm-wa{color:#7ee08f;font-size:13.5px;font-weight:600}.xm-wa:hover{text-decoration:underline}
+.xm-fine{font-size:11.5px;color:#8b8f96;margin:14px 0 0}
+/* entrance */
+.xm.open .xm-eye,.xm.open .xm-sub,.xm.open .xm-cdl,.xm.open .xm-cd,.xm.open .xm-code,.xm.open .xm-row,.xm.open .xm-fine{animation:bfUp .6s cubic-bezier(.2,.8,.2,1) both}
+.xm.open .xm-eye{animation-delay:.3s}.xm.open .xm-sub{animation-delay:.75s}.xm.open .xm-cdl{animation-delay:.9s}.xm.open .xm-cd{animation-delay:1s}.xm.open .xm-code{animation-delay:1.15s}.xm.open .xm-row{animation-delay:1.3s}.xm.open .xm-fine{animation-delay:1.4s}
+.xm-split{display:inline-block;perspective:600px}
+.xm-split .ch{display:inline-block;transform-origin:50% 100%;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent}
+.xm.open .xm-split .ch{animation:bfLetter .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.4s + var(--i)*.045s)}
+.xm.open .xm-gift-wrap{animation:xmDrop 1s cubic-bezier(.2,1.3,.4,1) both .25s}
+.xm-gift-wrap{position:absolute;inset:0}
+@keyframes xmDrop{from{opacity:0;transform:translateY(-120px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .xm{padding:12px;align-items:end}
+  .xm-card{grid-template-columns:1fr;border-radius:26px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  .xm-vis{min-height:220px}
+  .xm-gift{top:66%;transform:rotateX(-16deg) rotateY(-30deg) scale(.62)}
+  @keyframes xmSpin{to{transform:rotateX(-16deg) rotateY(330deg) scale(.62)}}
+  .xm-pop,.xm-beam{top:66%}.xm-pop{width:64px;margin:-80px 0 0 -32px}
+  .xm-floor{top:88%;width:180px;margin-left:-90px}
+  .xm-glow{top:62%}
+  .xm-bb.a{--l:40px;--s:24px}.xm-bb.b{--l:26px;--s:20px}.xm-bb.c{--l:56px;--s:16px}
+  .xm-txt{padding:2px 22px 22px}.xm-txt h2{font-size:46px}
+  .xm-cd b{font-size:22px}
+}
+html.lite .xm-bg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,10,14,.72)}
+html.lite .xm-beam{filter:none}
+@media (prefers-reduced-motion:reduce){
+  .xm-gift,.xm-lid,.xm-bb,.xm-fl i,.xm-pop,.xm-beam,.xm-glow,.xm-hat,.xm-chip,.xm-go::after,.xm-card::before{animation:none!important}
+  .xm-pop{opacity:1;transform:translateY(-36px)}
+}
+
+/* ---- gift guide on the homepage ---- */
+.xm-gg{padding:30px 0 70px;position:relative}
+.xm-gg[hidden]{display:none}
+.xm-gg-in{position:relative;border-radius:34px;padding:44px 40px 36px;overflow:hidden;
+  background:radial-gradient(80% 120% at 15% 0%,#2a1418 0%,#141012 50%,#08090b 100%);color:#fff;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.xm-gg-in .xm-bb.a{left:82%;--l:54px;--s:30px}.xm-gg-in .xm-bb.b{left:90%;--l:30px;--s:22px}.xm-gg-in .xm-bb.c{left:72%;--l:80px;--s:18px}
+.xm-gg-head{position:relative;z-index:3;max-width:640px}
+.xm-gg-head .xm-eye{color:#d7cfd1}
+.xm-gg-head h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em;line-height:.98;margin:14px 0 10px}
+.xm-gg-head p{color:#c3bdbf;font-size:16px;line-height:1.55;margin:0;max-width:52ch}
+.xm-tabs{position:relative;z-index:3;display:flex;gap:8px;margin:24px 0 22px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.xm-tabs::-webkit-scrollbar{display:none}
+.xm-tabs button{flex:none;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e6e8eb;font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:background .25s,color .25s}
+.xm-tabs button:hover{background:rgba(255,255,255,.12)}
+.xm-tabs button[aria-selected=true]{background:linear-gradient(180deg,#fff,#dfe2e6);color:#0d0e10;border-color:#fff}
+.xm-tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.xm-gg .pgrid{position:relative;z-index:3}
+.xm-gg .pc{color:var(--ink,#0d0e10);background:linear-gradient(180deg,#fbfbfc,#eceef1);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(255,255,255,.7)}
+#gifts{scroll-margin-top:96px}
+@media (max-width:820px){#gifts{scroll-margin-top:72px}}
+.xm-gg-empty{position:relative;z-index:3;color:#c3bdbf;padding:20px 0}
+.xm-gg-foot{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.xm-gg-foot span{color:#c3bdbf;font-size:14px}.xm-gg-foot b{color:#fff}
+.xm-gg-foot .row-b{display:flex;gap:10px;flex-wrap:wrap}
+.xm-gg .btn-wa{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:600;font-size:14px;text-decoration:none;background:rgba(255,255,255,.06)}
+.xm-gg .btn-wa:hover{background:rgba(255,255,255,.12)}
+.xm-gg .xm-fl i{opacity:.5}
+@media (max-width:820px){.xm-gg{padding:14px 0 44px}.xm-gg-in{padding:30px 18px 24px;border-radius:26px}.xm-gg-in .xm-bb.a{left:84%}.xm-gg-in .xm-bb.c{display:none}}
 </style>
 <meta name="author" content="M&amp;P Developers">
 <meta name="copyright" content="© 2026 M&amp;P Developers. Licensed to Plug Electronics &amp; More.">
@@ -2314,7 +2499,7 @@ html.lite .vx3-turn i{animation:none}
 
 <div class="announce" id="announce" hidden></div>
 <header class="glass" id="top">
-  <a href="#home"><img fetchpriority="high" decoding="async" class="logo" src="img/logo.webp" alt="Plug — Electronics &amp; More"></a>
+  <a href="#home"><img fetchpriority="high" decoding="async" class="logo" src="img/logo.webp" alt="Plug — Electronics &amp; More"><svg class="xm-hat" viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="xmHg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0284a"/><stop offset="1" stop-color="#7d0a1f"/></linearGradient></defs><path d="M8 44C14 22 28 6 44 6c8 0 13 6 14 14-4-5-9-6-12-4 2 10 4 18 4 28Z" fill="url(#xmHg)"/><rect x="4" y="38" width="50" height="14" rx="7" fill="#f4f5f7" stroke="#d6d9de"/><circle cx="57" cy="21" r="6.5" fill="#f4f5f7" stroke="#d6d9de"/></svg></a>
   <nav class="links">
     <a href="#shop">Shop</a><a href="#audio">Audio</a><a href="#fashion">Fashion</a><a href="#vehicles">Vehicles</a><a href="#finance">Finance</a><a href="#loyalty">Loyalty</a>
   </nav>
@@ -2377,6 +2562,7 @@ html.lite .vx3-turn i{animation:none}
       <div class="hero-right">
         <div class="giant">plug</div>
         <button class="bf-chip" id="bfChip" hidden aria-label="Black Friday at Plug, coming soon"><i class="bf-dot"></i><span class="bf-cw"><b>BLACK FRIDAY</b><small id="bfChipT">Coming soon</small></span><span class="bf-arr">→</span></button>
+        <button class="xm-chip" id="xmChip" hidden aria-label="Christmas at Plug: see Christmas gifts and offers"><svg class="xm-orn" viewBox="0 0 22 26" aria-hidden="true"><defs><radialGradient id="xmOg" cx=".35" cy=".35" r=".75"><stop stop-color="#ffd0d8"/><stop offset=".25" stop-color="#ff5a76"/><stop offset=".65" stop-color="#b3122e"/><stop offset="1" stop-color="#4a0412"/></radialGradient></defs><rect x="8" y="1" width="6" height="5" rx="1.5" fill="#cfd3d9"/><circle cx="11" cy="15.5" r="9.5" fill="url(#xmOg)"/><ellipse cx="7.6" cy="11.5" rx="2.4" ry="1.5" fill="#fff" opacity=".55" transform="rotate(-30 7.6 11.5)"/></svg><span class="xm-cw"><b>CHRISTMAS AT PLUG</b><small id="xmChipT">Gifts &amp; offers</small></span><span class="xm-arr">→</span></button>
         <div class="chip glass c1"><span class="dot"></span><div><b>iPhone 17 Pro Max</b>In stock · K27,999</div></div>
         <div class="chip glass c2"><svg width="30" height="30" viewBox="0 0 24 24"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a0a6ad"/><stop offset="1" stop-color="#2d3035"/></linearGradient></defs><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8L12 2Z" fill="url(#st)"/></svg><div><b>+430 points</b>Earned with this order</div></div>
       </div>
@@ -2449,6 +2635,23 @@ html.lite .vx3-turn i{animation:none}
     </div>
   </section>
 
+  <!-- CHRISTMAS GIFT GUIDE (M&P, Dec 2026) — shown only while the Christmas theme is on -->
+  <section class="xm-gg" id="gifts" hidden aria-labelledby="xmGgT">
+    <div class="wrap"><div class="xm-gg-in">
+      <span class="xm-fl" aria-hidden="true"><i style="--x:95%;--z:5px;--d:7.6s;--t:-1.3s;--w:21px"></i><i style="--x:33%;--z:5px;--d:10.7s;--t:-0.7s;--w:21px"></i><i style="--x:20%;--z:2px;--d:7.6s;--t:-11.3s;--w:9px"></i><i style="--x:40%;--z:2px;--d:6.6s;--t:-8.1s;--w:8px"></i><i style="--x:89%;--z:3px;--d:9.3s;--t:-1.5s;--w:-25px"></i><i style="--x:75%;--z:2px;--d:10.2s;--t:-2.6s;--w:5px"></i><i style="--x:90%;--z:3px;--d:6.4s;--t:-7.4s;--w:-29px"></i><i style="--x:41%;--z:3px;--d:9.0s;--t:-2.8s;--w:-26px"></i><i style="--x:91%;--z:2px;--d:10.1s;--t:-3.5s;--w:-1px"></i><i style="--x:76%;--z:3px;--d:10.8s;--t:-4.4s;--w:-14px"></i><i style="--x:35%;--z:2px;--d:11.1s;--t:-3.3s;--w:-3px"></i><i style="--x:5%;--z:5px;--d:7.8s;--t:-11.0s;--w:-26px"></i><i style="--x:95%;--z:5px;--d:11.9s;--t:-4.1s;--w:0px"></i><i style="--x:7%;--z:3px;--d:8.9s;--t:-4.3s;--w:2px"></i><i style="--x:6%;--z:3px;--d:8.7s;--t:-3.7s;--w:30px"></i><i style="--x:99%;--z:3px;--d:8.2s;--t:-0.8s;--w:-27px"></i></span>
+      <span aria-hidden="true"><span class="xm-bb a"><i></i></span><span class="xm-bb red b"><i></i></span><span class="xm-bb c"><i></i></span></span>
+      <div class="xm-gg-head">
+        <span class="xm-eye"><i></i>Christmas gift guide</span>
+        <h2 id="xmGgT"><span class="xm-chrome">Gifts they'll</span><br>actually use.</h2>
+        <p id="xmGgSub">Pick a budget or a person. Every gift is genuine, and you can order online or on WhatsApp.</p>
+      </div>
+      <div class="xm-tabs" role="tablist" aria-label="Gift ideas">
+        <button role="tab" aria-selected="true" data-xmt="u2">Under K2,500</button><button role="tab" aria-selected="false" data-xmt="u10">K2,500 – K10,000</button><button role="tab" aria-selected="false" data-xmt="big">Big gifts</button><button role="tab" aria-selected="false" data-xmt="game">For gamers</button><button role="tab" aria-selected="false" data-xmt="music">For music lovers</button><button role="tab" aria-selected="false" data-xmt="style">For style</button>
+      </div>
+      <div class="pgrid" id="xmGrid" role="tabpanel" aria-live="polite"></div>
+      <div class="xm-gg-foot"><span id="xmGgNote"><b>Order before 14:00</b> for same-day delivery in Lusaka.</span><div class="row-b"><a class="btn btn-glass" href="#deals">See all deals</a><a class="btn-wa" id="xmGgWa" href="https://wa.me/260574541778" target="_blank" rel="noopener">Ask June for gift ideas</a></div></div>
+    </div></div>
+  </section>
   <section class="home-band"><div class="wrap"><div class="glass hb reveal"><div><h2>Browse all products</h2><p class="lead" style="margin:8px 0 0">iPhone, Samsung, laptops, tablets, consoles and games.</p></div><div class="row-b"><a class="btn btn-dark" href="#shop">Go to Shop →</a><a class="btn btn-glass" href="#deals">See Deals</a></div></div></div></section>
   <!-- NEWSLETTER -->
   <section class="news">
@@ -3025,6 +3228,36 @@ html.lite .vx3-turn i{animation:none}
       <div class="bf-ok" id="bfOk" hidden>✓ You're on the list. We'll let you know when the deals go live.</div>
       <div class="bf-row"><a class="bf-wa" id="bfWa" href="https://wa.me/260574541778" target="_blank" rel="noopener">Remind me on WhatsApp</a><a class="bf-shop" href="#shop" data-bfx>Browse the shop →</a></div>
       <p class="bf-fine">By signing up you agree to receive Plug emails. Unsubscribe any time. <a href="#privacy" data-bfx>Privacy</a></p>
+    </div>
+  </div>
+</div>
+<!-- CHRISTMAS AT PLUG pop-up (M&P, Dec 2026) -->
+<canvas class="xm-snow" id="xmSnow" aria-hidden="true"></canvas>
+<div class="xm" id="xm" hidden role="dialog" aria-modal="true" aria-labelledby="xmT" aria-describedby="xmSub">
+  <div class="xm-bg" data-xmx></div>
+  <div class="xm-card" tabindex="-1">
+    <button class="xm-x" data-xmx aria-label="Close">×</button>
+    <div class="xm-vis" aria-hidden="true">
+      <span class="xm-fl"><i style="--x:48%;--z:2px;--d:7.3s;--t:-10.5s;--w:10px"></i><i style="--x:60%;--z:2px;--d:11.1s;--t:-9.1s;--w:-28px"></i><i style="--x:39%;--z:5px;--d:8.5s;--t:-7.1s;--w:-23px"></i><i style="--x:73%;--z:3px;--d:9.1s;--t:-9.5s;--w:9px"></i><i style="--x:40%;--z:3px;--d:9.3s;--t:-6.2s;--w:3px"></i><i style="--x:13%;--z:2px;--d:9.6s;--t:-4.3s;--w:-8px"></i><i style="--x:24%;--z:3px;--d:9.7s;--t:-0.9s;--w:-5px"></i><i style="--x:72%;--z:2px;--d:9.1s;--t:-1.5s;--w:26px"></i><i style="--x:5%;--z:5px;--d:7.0s;--t:-9.8s;--w:-16px"></i><i style="--x:98%;--z:4px;--d:11.2s;--t:-5.4s;--w:21px"></i><i style="--x:63%;--z:5px;--d:9.0s;--t:-5.8s;--w:-27px"></i><i style="--x:63%;--z:3px;--d:7.0s;--t:-11.8s;--w:23px"></i><i style="--x:48%;--z:4px;--d:6.1s;--t:-11.3s;--w:-3px"></i><i style="--x:79%;--z:5px;--d:8.1s;--t:-0.8s;--w:-22px"></i><i style="--x:15%;--z:2px;--d:7.4s;--t:-2.2s;--w:10px"></i><i style="--x:96%;--z:3px;--d:7.3s;--t:-1.8s;--w:30px"></i><i style="--x:97%;--z:3px;--d:7.3s;--t:-7.6s;--w:27px"></i><i style="--x:79%;--z:5px;--d:9.1s;--t:-4.4s;--w:-7px"></i><i style="--x:63%;--z:4px;--d:8.7s;--t:-8.2s;--w:-2px"></i><i style="--x:48%;--z:3px;--d:9.0s;--t:-11.1s;--w:25px"></i><i style="--x:96%;--z:3px;--d:8.5s;--t:-9.7s;--w:15px"></i><i style="--x:72%;--z:5px;--d:11.5s;--t:-6.9s;--w:-19px"></i></span>
+      <span class="xm-bb a"><i></i></span><span class="xm-bb red b"><i></i></span><span class="xm-bb c"><i></i></span>
+      <div class="xm-gift-wrap">
+        <i class="xm-glow"></i><i class="xm-floor"></i><i class="xm-beam"></i>
+        <img class="xm-pop" src="img/bf/ip17pm.webp" alt="" loading="lazy" decoding="async">
+        <div class="xm-gift">
+          <div class="xm-box"><i class="xm-f fr"></i><i class="xm-f bk"></i><i class="xm-f rt"></i><i class="xm-f lf"></i><i class="xm-f bt"></i></div>
+          <div class="xm-lid"><i class="xm-f fr"></i><i class="xm-f bk"></i><i class="xm-f rt"></i><i class="xm-f lf"></i><i class="xm-f tp"></i><svg class="xm-bow" viewBox="0 0 80 40" aria-hidden="true"><defs><linearGradient id="xmRb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5a76"/><stop offset=".5" stop-color="#b3122e"/><stop offset="1" stop-color="#5e0718"/></linearGradient></defs><path d="M40 34C30 10 8 4 6 16c-2 10 16 16 34 18Z" fill="url(#xmRb)"/><path d="M40 34C50 10 72 4 74 16c2 10-16 16-34 18Z" fill="url(#xmRb)"/><circle cx="40" cy="33" r="6" fill="#d11a3a"/></svg><svg class="xm-bow b2" viewBox="0 0 80 40" aria-hidden="true"><path d="M40 34C30 10 8 4 6 16c-2 10 16 16 34 18Z" fill="url(#xmRb)"/><path d="M40 34C50 10 72 4 74 16c2 10-16 16-34 18Z" fill="url(#xmRb)"/><circle cx="40" cy="33" r="6" fill="#d11a3a"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="xm-txt">
+      <span class="xm-eye"><i></i>Christmas at Plug</span>
+      <h2 id="xmT"><span class="xm-chrome xm-split">Merry</span><br><span class="xm-chrome xm-split">Christmas</span></h2>
+      <p class="xm-sub" id="xmSub">Find the perfect gift: phones, consoles, headphones and more. Genuine products, delivered the same day in Lusaka.</p>
+      <p class="xm-cdl" id="xmCdl">Christmas Day is in</p>
+      <div class="xm-cd" id="xmCd"><div><b>00</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Mins</span></div><div><b>00</b><span>Secs</span></div></div>
+      <div class="xm-code" id="xmCode" hidden><div><b id="xmCodeT"></b><span id="xmCodeD"></span></div><button class="xm-copy" type="button" id="xmCopy">Copy code</button></div>
+      <div class="xm-row"><a class="xm-go" href="#gifts" data-xmx>Shop Christmas gifts →</a><a class="xm-wa" id="xmWa" href="https://wa.me/260574541778" target="_blank" rel="noopener">Order a gift on WhatsApp</a></div>
+      <p class="xm-fine" id="xmFine">Order before 14:00 for same-day delivery in Lusaka. Prices in Kwacha.</p>
     </div>
   </div>
 </div>
@@ -3682,12 +3915,12 @@ let curAdm=null, admBusy=false;
 /* ================= DATA LAYER: live store database (admin edits are shared) with a device-only demo mode ================= */
 const ADM={live:false,db:null,u:null,admin:false,owner:false,uid:null,name:'',seeded:false,demo:false,ready:false,
   codes:[{code:'WELCOME10',type:'pct',value:10,min:500,scope:'all',first:true,active:true,expires:''},{code:'TECH25',type:'pct',value:25,min:0,scope:'games',first:false,active:true,expires:''}],
-  settings:{wa:'260574541778',instagram:'https://www.instagram.com/plug_electronics_zm',facebook:'https://www.facebook.com/share/1CXKEpqzwe/',pointsPer:100,pointValue:0,announceOn:false,announce:'',freeTowns:'Lusaka & Ndola',cutoff:14,storeName:'Plug Electronics & More',bfOn:true,bfDate:'2026-11-27'},
+  settings:{wa:'260574541778',instagram:'https://www.instagram.com/plug_electronics_zm',facebook:'https://www.facebook.com/share/1CXKEpqzwe/',pointsPer:100,pointValue:0,announceOn:false,announce:'',freeTowns:'Lusaka & Ndola',cutoff:14,storeName:'Plug Electronics & More',bfOn:true,bfDate:'2026-11-27',xmOn:true,xmPop:true,xmOffer:'',xmCode:'',xmStart:'2026-12-01',xmEnd:'2027-01-02'},
   campaigns:[],orders:[],subs:[],statuses:{},raw:{products:null,codes:null}};
 const cleanP=p=>({n:p.n,sp:p.sp,p:+p.p||0,was:+p.was||0,img:p.img||'',c:p.c,b:p.b==='Sale'&&!(+p.was>+p.p)?'':(p.b||''),stock:p.stock||'in',featured:!!p.featured,order:+p.order||0,colors:Array.isArray(p.colors)?p.colors.slice(0,30).map(c=>({n:String(c.n||'').slice(0,30),h:String(c.h||'')})).filter(c=>c.n):[],qty:p.qty===''||p.qty==null||isNaN(+p.qty)?null:Math.max(0,parseInt(p.qty,10)||0),low:+p.low||0,vs:p.vs&&typeof p.vs==='object'?Object.fromEntries(Object.entries(p.vs).filter(([k,v])=>/^(year|km|engine|trans|fuel|drive|body|colour|cond|seats|loc|hl)$/.test(k)&&typeof v==='string'&&v.trim()).map(([k,v])=>[k,v.slice(0,k==='hl'?600:80)])):{},gal:Array.isArray(p.gal)?p.gal.filter(x=>typeof x==='string'&&x).slice(0,12):[]});
 function localState(){return store.get('admin',null)}
 function localSave(){store.set('admin',{products:products.map(p=>({id:p.id,...cleanP(p)})),codes:ADM.codes,settings:ADM.settings,campaigns:ADM.campaigns,statuses:ADM.statuses})}
-function applyCatalog(){renderGrid();renderDeals();buildOrbit();if(window.plugAudioRefresh)plugAudioRefresh();if(window.plugFashionRefresh)plugFashionRefresh();if(window.plugVehiclesRefresh)plugVehiclesRefresh();if(typeof curAdm!=='undefined'&&curAdm&&!admBusy)renderAdm(curAdm)}
+function applyCatalog(){renderGrid();renderDeals();buildOrbit();if(window.plugAudioRefresh)plugAudioRefresh();if(window.plugFashionRefresh)plugFashionRefresh();if(window.plugVehiclesRefresh)plugVehiclesRefresh();if(window.plugXmRefresh)plugXmRefresh();if(typeof curAdm!=='undefined'&&curAdm&&!admBusy)renderAdm(curAdm)}
 function renderDealCodes(){const el=$('#dealCodes');if(!el)return;const now=new Date();
   const list=ADM.codes.filter(c=>c.active!==false&&!(c.expires&&new Date(c.expires+'T23:59:59')<now));
   el.innerHTML=list.length?list.map(c=>`<div class="code glass"><div class="tick">${c.type==='fixed'?'K'+(+c.value):(+c.value)+'%'}</div><div><b>${esc(c.code)}</b><p>${esc(codeDesc(c))}</p></div><button class="btn btn-dark" data-copy="${esc(c.code)}">Copy code</button></div>`).join(''):'<p class="lead">No codes running right now. Check back soon.</p>'}
@@ -3696,7 +3929,7 @@ function applySettings(){const st=ADM.settings;WA=String(st.wa||'260574541778').
   $$('a[href^="https://wa.me/"]').forEach(a=>{a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+WA)});
   $$('[data-social=ig]').forEach(a=>{if(st.instagram)a.href=st.instagram});$$('[data-social=fb]').forEach(a=>{if(st.facebook)a.href=st.facebook});
   products.forEach(p=>{p.wa=waLink(p.n,p.sp,p.p>0?p.pt:'')});
-  if(window.plugBFsync)setTimeout(window.plugBFsync,0);const an=$('#announce');if(st.announceOn&&st.announce){an.textContent=st.announce;an.hidden=false;document.body.classList.add('has-ann')}else{an.hidden=true;document.body.classList.remove('has-ann')}}
+  if(window.plugBFsync)setTimeout(window.plugBFsync,0);if(window.plugXmSync)setTimeout(window.plugXmSync,0);const an=$('#announce');if(st.announceOn&&st.announce){an.textContent=st.announce;an.hidden=false;document.body.classList.add('has-ann')}else{an.hidden=true;document.body.classList.remove('has-ann')}}
 function syncMyOrders(){if(ADM.db&&!ADM.demo){(ADM.uid?Promise.resolve(ADM.uid):(window.PLUG_ENSURE_UID?PLUG_ENSURE_UID():Promise.resolve(null))).then(uid=>{if(uid){ADM.uid=uid;return ADM.db.doc('orders/'+uid).set({list:orders.slice(0,40),at:Date.now()})}}).catch(()=>{})}}
 function addSubscriber(email,topics){if(!email)return;const subs=store.get('subs',[]);if(!subs.find(x=>x.email===email)){subs.unshift({email,topics,at:Date.now()});store.set('subs',subs)}
   if(ADM.db&&!ADM.demo){(ADM.uid?Promise.resolve(ADM.uid):(window.PLUG_ENSURE_UID?PLUG_ENSURE_UID():Promise.resolve(null))).then(uid=>{if(uid){ADM.uid=uid;return ADM.db.doc('subscribers/'+uid).set({email,topics,at:Date.now()})}}).catch(()=>{})}}
@@ -3892,6 +4125,15 @@ function admPromos(){const st=ADM.settings,sale=products.filter(p=>p.was>p.p);
     <label>Black Friday date<input type="date" id="bfD" value="${esc(st.bfDate||'2026-11-27')}"></label>
     <label class="chk"><input type="checkbox" id="bfOn" ${st.bfOn!==false?'checked':''}> Show the pop-up</label>
     <div class="row-b"><button class="btn btn-dark" id="bfSave">Save pop-up</button><a class="btn btn-glass" href="index.html?bf=1" target="_blank" rel="noopener">Preview</a></div></div>
+   <div class="panel glass co-f"><h3>Christmas 🎄</h3><p class="mut">Silver snow, a Santa hat on the logo, a Christmas gift guide on the homepage and a pop-up with a countdown to Christmas Day.</p>
+    <label class="chk"><input type="checkbox" id="xmOn" ${st.xmOn!==false?'checked':''}> Christmas look and gift guide</label>
+    <label class="chk"><input type="checkbox" id="xmPop" ${st.xmPop!==false?'checked':''}> Show the Christmas pop-up (once per visit)</label>
+    <label>Pop-up message<textarea id="xmOffer" maxlength="160" rows="3" placeholder="Find the perfect gift: phones, consoles, headphones and more. Genuine products, delivered the same day in Lusaka.">${esc(st.xmOffer||'')}</textarea></label>
+    <label>Christmas code on the pop-up<select id="xmCode"><option value="">No code</option>${ADM.codes.filter(c=>c.active!==false).map(c=>`<option value="${esc(c.code)}" ${String(st.xmCode||'').toUpperCase()===String(c.code).toUpperCase()?'selected':''}>${esc(c.code)} · ${esc(codeDesc(c))}</option>`).join('')}</select></label>
+    <p class="mut" style="margin:-4px 0 0;font-size:12.5px">Make the code first in the Codes tab, then pick it here.</p>
+    <div class="row-b"><label>Starts<input type="date" id="xmStart" value="${esc(st.xmStart||'2026-12-01')}"></label><label>Ends<input type="date" id="xmEnd" value="${esc(st.xmEnd||'2027-01-02')}"></label></div>
+    <div class="err" id="xmErr"></div>
+    <div class="row-b"><button class="btn btn-dark" id="xmSave">Save Christmas</button><a class="btn btn-glass" href="index.html?xmas=1" target="_blank" rel="noopener">Preview</a></div></div>
    <div class="panel glass co-f"><h3>Quick sale</h3><p class="mut">Pick a product and its sale price. The old price shows crossed out.</p>
     <label>Product<select id="sP">${products.filter(p=>!(p.was>p.p)).map(p=>`<option value="${p.id}">${esc(p.n)} · ${p.pt}</option>`).join('')}</select></label>
     <label>Sale price (K)<input id="sV" inputmode="decimal" placeholder="e.g. 25999"></label><div class="err" id="sErr"></div><button class="btn btn-dark" id="sGo">Start sale</button>
@@ -3902,6 +4144,8 @@ admPromos.bind=()=>{
   $('#anT').oninput=e=>{$('.an-prev').textContent=e.target.value||'Your message will look like this'};
   $('#anSave').onclick=async()=>{ADM.settings.announce=$('#anT').value.trim();ADM.settings.announceOn=$('#anOn').checked;await saveSettings();renderAdm('promos')};
   $('#bfSave').onclick=async()=>{const d=$('#bfD').value;if(d)ADM.settings.bfDate=d;ADM.settings.bfOn=$('#bfOn').checked;await saveSettings();renderAdm('promos')};
+  $('#xmSave').onclick=async()=>{const a=$('#xmStart').value,b=$('#xmEnd').value;if(a&&b&&b<a){$('#xmErr').textContent='The end date must be after the start date.';return}
+    Object.assign(ADM.settings,{xmOn:$('#xmOn').checked,xmPop:$('#xmPop').checked,xmOffer:$('#xmOffer').value.trim().slice(0,160),xmCode:$('#xmCode').value,xmStart:a||'2026-12-01',xmEnd:b||'2027-01-02'});await saveSettings();renderAdm('promos')};
   $('#sGo').onclick=async()=>{const p={...byId[$('#sP').value]},v=+String($('#sV').value).replace(/[^\d.]/g,'');if(!p.id)return;if(!v||v>=p.p){$('#sErr').textContent=`Sale price must be less than ${p.pt}.`;return}
     p.was=p.p;p.p=v;await saveProduct(p);say(`✓ ${p.n} is on sale`);renderAdm('promos')};
   $$('[data-endsale]').forEach(b=>b.onclick=async()=>{const p={...byId[b.dataset.endsale]};p.p=p.was;p.was=0;if(p.b==='Sale')p.b='';await saveProduct(p);say('Sale ended');renderAdm('promos')});
@@ -4045,6 +4289,120 @@ function fillLegal(){try{const st=(typeof ADM!=='undefined'&&ADM.settings)||{};
   if(pill) pill.addEventListener('click',()=>open());
   window.plugBF={open,close};
   addEventListener('load',maybe); addEventListener('hashchange',()=>setTimeout(maybe,60)); setTimeout(maybe,1200); setTimeout(maybe,4000); window.plugBFsync=maybe;
+})();
+/* ---- CHRISTMAS AT PLUG (M&P, Dec 2026): theme, pop-up, hero chip, gift guide. Admin → Promotions → Christmas ---- */
+(function(){
+  if(window.ADMIN_ONLY) return;
+  const root=document.documentElement, xm=document.getElementById('xm'); if(!xm) return;
+  const S=()=>(typeof ADM!=='undefined'&&ADM.settings)||{};
+  const force=/[?&]xmas=1/.test(location.search);
+  const day=(d,end)=>new Date(d+(end?'T23:59:59':'T00:00:00')+'+02:00'); // Lusaka time
+  const startD=()=>day(S().xmStart||'2026-12-01'), endD=()=>day(S().xmEnd||'2027-01-02',true);
+  const xmasDay=()=>day((S().xmStart||'2026-12-01').slice(0,4)+'-12-25');
+  const on=()=>force||(S().xmOn!==false&&Date.now()>=startD()&&Date.now()<=endD());
+  const popOn=()=>on()&&(force||S().xmPop!==false);
+  const onHome=()=>{const v=document.querySelector('[data-view]:not([hidden])');return !v||v.dataset.view==='home'};
+  const pad=n=>String(n).padStart(2,'0');
+
+  /* countdown: to Christmas Day, then to the end of the offer */
+  const cd=document.getElementById('xmCd'), cells=[...cd.querySelectorAll('b')], cdl=document.getElementById('xmCdl');
+  function target(){const x=xmasDay(), now=Date.now();
+    if(now<x) return {t:x,l:'Christmas Day is in'};
+    if(now<x.getTime()+864e5) return {t:null,l:'Merry Christmas from June, Sasha and everyone at Plug'};
+    return {t:endD(),l:'Christmas offers end in'}}
+  function paint(){const g=target(); cdl.textContent=g.l; cd.hidden=!g.t; if(!g.t) return;
+    const ms=Math.max(0,g.t-Date.now()), v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+    v.forEach((n,i)=>{const t=pad(n);if(cells[i].textContent!==t)cells[i].textContent=t})}
+
+  /* promo code (only if Admin picked one that is still running) */
+  function codeNow(){const c=String(S().xmCode||'').trim().toUpperCase(); if(!c||typeof ADM==='undefined') return null;
+    const x=(ADM.codes||[]).find(k=>String(k.code).toUpperCase()===c);
+    if(!x||x.active===false||(x.expires&&new Date(x.expires+'T23:59:59+02:00')<new Date())) return null; return x}
+  function fill(){
+    const st=S(), wa=(typeof WA!=='undefined'?WA:'260574541778');
+    document.getElementById('xmSub').textContent=(st.xmOffer||'').trim()||'Find the perfect gift: phones, consoles, headphones and more. Genuine products, delivered the same day in Lusaka.';
+    const c=codeNow(), box=document.getElementById('xmCode'); box.hidden=!c;
+    if(c){document.getElementById('xmCodeT').textContent=c.code;document.getElementById('xmCodeD').textContent=(typeof codeDesc==='function'?codeDesc(c):'')+' · use it at checkout';document.getElementById('xmCopy').dataset.copy=c.code}
+    const cut=+st.cutoff||14;
+    document.getElementById('xmFine').textContent=`Order before ${pad(cut)}:00 for same-day delivery in Lusaka. Prices in Kwacha.`;
+    document.getElementById('xmGgNote').innerHTML=`<b>Order before ${pad(cut)}:00</b> for same-day delivery in Lusaka.`;
+    document.getElementById('xmWa').href=`https://wa.me/${wa}?text=${encodeURIComponent('Hi Plug! I\'m shopping for a Christmas gift. Can you help me choose?')}`;
+    document.getElementById('xmGgWa').href=`https://wa.me/${wa}?text=${encodeURIComponent('Hi June! Can you help me pick a Christmas gift? My budget is K')}`;
+  }
+
+  /* pop-up open / close (focus goes in, and back out) */
+  let timer=0, lastFocus=null, shown=false;
+  xm.querySelectorAll('.xm-split').forEach(w=>{let i=0;w.innerHTML=[...w.textContent].map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join('')});
+  function open(){ fill(); paint(); clearInterval(timer); timer=setInterval(paint,1000);
+    lastFocus=document.activeElement; xm.classList.remove('open'); xm.hidden=false; void xm.offsetWidth;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>xm.classList.add('open')));
+    try{sessionStorage.setItem('plug_xm_seen','1')}catch(_){}
+    setTimeout(()=>{const c=xm.querySelector('.xm-card');c&&c.focus({preventScroll:true})},350) }
+  function close(){ if(xm.hidden) return; xm.classList.remove('open'); clearInterval(timer);
+    setTimeout(()=>{xm.hidden=true},400); if(lastFocus&&lastFocus.focus&&document.contains(lastFocus)) lastFocus.focus({preventScroll:true}) }
+  xm.addEventListener('click',e=>{if(e.target.closest('[data-xmx]'))close()});
+  addEventListener('keydown',e=>{ if(xm.hidden) return;
+    if(e.key==='Escape') close();
+    if(e.key==='Tab'){const f=[...xm.querySelectorAll('button:not([hidden]),a[href]')].filter(x=>x.offsetParent!==null); if(!f.length)return;
+      const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}} });
+
+  /* hero chip */
+  const chip=document.getElementById('xmChip'), chipT=document.getElementById('xmChipT');
+  chip.addEventListener('click',open);
+  function chipText(){const x=xmasDay(), ms=x-Date.now();
+    if(ms>0){const d=Math.floor((x.getTime()+72e5)/864e5)-Math.floor((Date.now()+72e5)/864e5); // calendar days, Lusaka
+      return d<=1?'Christmas is tomorrow':`${d} days to Christmas`}
+    if(ms>-864e5) return 'Merry Christmas!';
+    return codeNow()?'Offers end soon':'Gifts & offers'}
+
+  /* gift guide */
+  const sec=document.getElementById('gifts'), grid=document.getElementById('xmGrid');
+  const tabs=[...sec.querySelectorAll('[data-xmt]')]; let tab='u2';
+  const F={u2:p=>p.p<=2500, u10:p=>p.p>2500&&p.p<=10000, big:p=>p.p>10000,
+    game:p=>p.c==='consoles'||p.c==='games', music:p=>p.c==='audio', style:p=>p.c==='fashion'||p.c==='watches'};
+  function giftList(){ const list=(typeof products!=='undefined'?products:[]).filter(p=>p&&p.p>0&&p.stock!=='out'&&p.c!=='vehicles'&&F[tab](p));
+    return list.sort((a,b)=>(b.featured-a.featured)||(tab==='big'?a.p-b.p:b.p-a.p)).slice(0,8) }
+  function renderGifts(){ if(sec.hidden||typeof cardHTML!=='function') return; const l=giftList();
+    grid.innerHTML=l.length?l.map(cardHTML).join(''):'<p class="xm-gg-empty">New gifts in this range are on the way. Ask June on WhatsApp for ideas.</p>' }
+  tabs.forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.xmt;tabs.forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));renderGifts()}));
+  sec.querySelector('.xm-tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=tabs.findIndex(x=>x.dataset.xmt===tab),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.click();n.focus()});
+  window.plugXmRefresh=renderGifts;
+  // land neatly on the guide (sections above it can still be settling while the page scrolls)
+  addEventListener('hashchange',()=>{ if(location.hash!=='#gifts') return; [700,1400].forEach(t=>setTimeout(()=>{ if(sec.hidden) return;
+    const want=parseFloat(getComputedStyle(sec).scrollMarginTop)||80, d=sec.getBoundingClientRect().top-want; if(Math.abs(d)>24) scrollBy({top:d,behavior:'smooth'}) },t)) });
+
+  /* silver snow across the site (canvas, pauses when hidden, off for reduced motion) */
+  const cv=document.getElementById('xmSnow'), reduceX=matchMedia('(prefers-reduced-motion: reduce)').matches, liteX=root.classList.contains('lite');
+  let ctx=null, flakes=[], raf=0, W=0, H=0, last=0, running=false;
+  function size(){const dpr=Math.min(devicePixelRatio||1,liteX?1.5:2); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function seed(){const n=Math.round(Math.min(liteX?38:80,W*H/16000)); flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.25+Math.random()*.7,w:Math.random()*6.28,a:.45+Math.random()*.5}))}
+  function frame(t){ raf=requestAnimationFrame(frame); if(liteX&&t-last<32) return; const dt=Math.min(3,(t-last)/16.7||1); last=t;
+    ctx.clearRect(0,0,W,H); const dark=document.body.classList.contains('au-dark');
+    for(const f of flakes){ f.y+=f.s*dt*(.6+f.r*.25); f.w+=.012*dt; f.x+=Math.sin(f.w)*.35*dt;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W} if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+      ctx.globalAlpha=f.a; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+.9,0,6.283); ctx.fillStyle=dark?'rgba(255,255,255,.18)':'rgba(120,128,140,.30)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fillStyle='#fff'; ctx.fill() }
+    ctx.globalAlpha=1 }
+  function snow(go){ if(!cv||reduceX) return; if(go&&!running&&!document.hidden){ if(!ctx){ctx=cv.getContext('2d');if(!ctx)return;size();seed();addEventListener('resize',()=>{if(running){size();seed()}})} running=true; last=performance.now(); raf=requestAnimationFrame(frame) }
+    else if(!go&&running){running=false;cancelAnimationFrame(raf);ctx&&ctx.clearRect(0,0,W,H)} }
+  document.addEventListener('visibilitychange',()=>snow(root.classList.contains('xmas')&&!document.hidden&&!root.classList.contains('pw-on')));
+
+  /* keep everything in step with Admin settings */
+  function sync(){ const live=on();
+    root.classList.toggle('xmas',live); sec.hidden=!live; snow(live&&!root.classList.contains('pw-on'));
+    chip.hidden=!(live&&onHome()); if(!chip.hidden) chipT.textContent=chipText();
+    if(live){fill();renderGifts()} else close();
+    const bfc=document.getElementById('bfChip'); if(live&&bfc&&!bfc.hidden) chip.hidden=true; }
+  function maybe(){ sync(); if(shown||!popOn()||!onHome()) return;
+    let seen='';try{seen=sessionStorage.getItem('plug_xm_seen')||''}catch(_){}
+    if(seen&&!force) return; shown=true;
+    setTimeout(()=>{ const ov=document.getElementById('ov'), bf=document.getElementById('bf');
+      if(!onHome()||(ov&&!ov.hidden)||root.classList.contains('pw-on')||(bf&&!bf.hidden)){shown=false;return} open() },2200) }
+  window.plugXm={open,close,sync}; window.plugXmSync=maybe;
+  setInterval(()=>{if(!document.hidden&&on()&&onHome()&&!chip.hidden)chipT.textContent=chipText()},30000);
+  addEventListener('load',maybe); addEventListener('hashchange',()=>setTimeout(maybe,60)); setTimeout(maybe,1200); setTimeout(maybe,4500);
+  let pwWas=root.classList.contains('pw-on'); // after the welcome intro ends, start the snow and the pop-up
+  new MutationObserver(()=>{ const pw=root.classList.contains('pw-on'); if(pwWas&&!pw) setTimeout(maybe,300); pwWas=pw }).observe(root,{attributes:true,attributeFilter:['class']});
 })();
 
 /* ---- hero buttons lean toward the cursor (desktop only) ---- */
